@@ -1,0 +1,4 @@
+# Keep packaged files byte-identical across platforms.
+* -text
+*.md text eol=lf
+.gitattributes text eol=lf
