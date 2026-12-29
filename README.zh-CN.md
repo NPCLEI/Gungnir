@@ -1,5 +1,10 @@
 # Gungnir 浏览器试用
 
+**One Trajectory, Whole-Body Control**<br>
+*Making Humanoids as Easy for AI Agents to Control as Robot Arms*
+
+> **仅供试用。** 本仓库提供的模型不是 Gungnir 最终版，也不是论文书写实验和轨迹跟踪评测使用的模型。
+
 [English](README.md) · [下载 ZIP](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip)
 
 在厨房中选中一只手腕或脚踝，移动它的目标点，观察 G1 如何协调全身。你也可以接管行走、转向、身体高度、手腕旋转和双侧夹爪。MuJoCo 仿真和 ONNX 推理都在浏览器本地运行，不连接实机。
@@ -45,7 +50,9 @@ Windows 上找不到 `python` 时可改用 `py -3`，macOS 或 Linux 可改用 `
 
 ## 版本与运行条件
 
-厨房使用 **fix62 第 14,250 步**的部署模型，控制频率为 50 Hz。策略接收控制指令、关节与惯性测量反馈，无需外部动捕。相机画面供操作者观察。论文中的书写和跨控制器对比使用 fix81。轨迹图谱展示离线运动学结果，操控台的**观看两段操作录像**入口播放预录视频。
+浏览器试用版基于 **fix62 第 14,250 步**。论文中的厨房仿真也使用了这一检查点。书写实验和轨迹跟踪对比使用 **fix81 第 31,750 步**，本仓库未提供该检查点。请勿将试用结果作为论文评测结果引用。
+
+策略以 50 Hz 运行，接收控制指令、关节与惯性测量反馈，无需外部动捕。相机画面供操作者观察。轨迹图谱展示离线运动学结果，操控台的**观看两段操作录像**入口播放预录视频。
 
 本仓库提供论文项目页和浏览器试用版。五个推理模型在 [kitchen/model](kitchen/model/)。运行库许可见 [MuJoCo](kitchen/vendor/mujoco/LICENSE) 和 [ONNX Runtime](kitchen/vendor/ort/LICENSE)。
 

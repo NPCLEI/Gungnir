@@ -16,8 +16,8 @@
 <h1 data-cn="厨房操控台">Kitchen control</h1></div>
 <div class="row launch"><label class="select"><select id="spawn" aria-label="Start position">
 <option data-cn="厨房中央">Kitchen floor</option><option data-cn="抽屉前">By the drawer</option><option data-cn="盐罐前">By the shaker</option></select></label>
-<button class="solid" id="start"><span data-cn="开始操控">Start control</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></section>
-<p class="model-note" data-cn="当前使用测试模型 fix62。论文的书写与跨控制器对比采用 fix81。">This demo uses a test model (fix62). The paper’s writing and cross-controller experiments use fix81.</p>
+<button class="solid" id="start" aria-describedby="trial-note"><span data-cn="开始操控">Start control</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></section>
+<p class="model-note" id="trial-note"><strong data-cn="试用版模型">Trial model</strong> <span data-cn="此模型不是 Gungnir 最终版，也不是论文书写实验和轨迹跟踪评测使用的模型。">This is neither the final Gungnir model nor the model used for the paper’s writing and trajectory-tracking evaluations.</span></p>
 <div class="grid">
 <section class="visual">
 <div class="monitor" id="monitor"><canvas id="world" hidden width="1152" height="648"></canvas><img src="./front.webp" alt="RoboCasa9 onboard camera" id="feed" draggable="false">
@@ -43,7 +43,7 @@
 <div class="note row"><p id="hint"></p><button id="watch"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg><span data-cn="观看两段操作录像">Watch recorded tasks</span></button></div>
 <div class="practice row">
 <div><strong data-cn="试试两项厨房任务">Try a kitchen task</strong><p data-cn="从指定起点运行预设的摇杆与夹爪指令。操作摇杆或键盘即可接管。">Start from a preset pose with scripted stick and grip commands. Move a stick or use the keyboard to take over.</p></div>
-<div class="row"><button id="drawer" data-cn="拉开抽屉">Open drawer</button><button id="shaker" data-cn="搬运盐罐">Move shaker</button><button hidden id="manual" data-cn="手动接管">Take control</button></div>
+<div class="row"><button id="drawer" aria-describedby="trial-note" data-cn="拉开抽屉">Open drawer</button><button id="shaker" aria-describedby="trial-note" data-cn="搬运盐罐">Move shaker</button><button hidden id="manual" data-cn="手动接管">Take control</button></div>
 </div>
 </main>
 <dialog id="box"><div class="row"><h2 id="title"></h2><button class="x" aria-label="Close">×</button></div>

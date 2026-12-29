@@ -1,6 +1,9 @@
 # Gungnir
 
-**Whole-Body Control Beyond Arm’s Reach from a Single End-Effector Trajectory and Proprioception**
+**One Trajectory, Whole-Body Control**<br>
+*Making Humanoids as Easy for AI Agents to Control as Robot Arms*
+
+> **Trial model only.** The model in this repository is neither the final Gungnir model nor the model used for the paper’s writing and trajectory-tracking evaluations.
 
 [中文使用说明](README.zh-CN.md) · [Download ZIP](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip) · [Kitchen files](kitchen/)
 
@@ -46,7 +49,9 @@ The right stick controls height vertically and either turning or wrist roll hori
 
 ## What runs here
 
-The kitchen uses **fix62, update 14,250**. At each 20 ms control step, the policy uses commands, joint feedback and inertial measurements. The camera views are for the operator. No external motion capture is needed. The paper’s writing and controller comparisons use a different checkpoint, fix81. The trajectory explorer shows offline kinematic examples. **Watch recordings** plays video.
+The browser trial is based on **fix62, update 14,250**, which the paper also uses for its kitchen simulations. The writing and trajectory-tracking comparisons use **fix81, update 31,750**. This repository does not include that checkpoint. Do not report demo results as paper benchmark scores.
+
+At each 20 ms control step, the policy uses commands, joint feedback and inertial measurements. The camera views are for the operator. No external motion capture is needed. The trajectory explorer shows offline kinematic examples. **Watch recordings** plays video.
 
 This repository contains the browser demo and project site. The five inference models are in [kitchen/model](kitchen/model/). See the included [MuJoCo](kitchen/vendor/mujoco/LICENSE) and [ONNX Runtime](kitchen/vendor/ort/LICENSE) licenses for those runtimes.
 

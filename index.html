@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gungnir: Whole-Body Control Beyond Arm's Reach from a Single End-Effector Trajectory and Proprioception</title>
+<title>One Trajectory, Whole-Body Control — Making Humanoids as Easy for AI Agents to Control as Robot Arms</title>
 <meta name="description" content="Control one wrist or ankle on Unitree G1. Explore the Gungnir paper, compare tracking errors and run a MuJoCo kitchen in your browser.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="./kitchen/spear.svg">
 <link rel="stylesheet" href="./style.css">
@@ -36,7 +36,7 @@
 <p class="opening-analogy" data-zh="像控制机器臂末端一样控制人形！">Control a humanoid just as you would a robot arm’s end effector!</p>
 </div>
 <h1>Gungnir<span class="name-zh" lang="zh-CN">昆古尼尔</span></h1>
-<p class="paper-title" data-zh="仅凭一条末端轨迹与本体感知，实现超出初始臂展的全身控制。">Whole-Body Control Beyond Arm’s Reach from a Single End-Effector Trajectory and Proprioception</p>
+<p class="paper-title"><strong data-zh="一条轨迹，全身控制">One Trajectory, Whole-Body Control</strong><br><span data-zh="让 AI 智能体操控人形机器人像操控机械臂一样简单">Making Humanoids as Easy for AI Agents to Control as Robot Arms</span></p>
 <div class="ctas"><a class="pill ink" href="#kitchen"><span data-zh="尝试一下">Try it</span><svg class="down"><use href="#ar"/></svg></a>
 <button class="pill film" data-film="gungnir"><svg><use href="#play"/></svg><span data-zh="观看控制对比">Watch film</span><small>1:45</small></button></div>
 </div>
@@ -85,15 +85,15 @@
 <div class="kicker" data-zh="浏览器实时仿真 · MuJoCo × RoboCasa9">Live simulation · MuJoCo × RoboCasa9</div>
 <div class="sectitle"><h2 data-zh="在厨房里操控 G1">G1 in the kitchen</h2>
 <button class="film textlink" data-film="kitchen"><svg><use href="#play"/></svg><span data-zh="厨房实验剪辑 · 2:00">Watch field notes · 2:00</span></button></div>
-<p class="model-note" data-zh="当前使用测试模型 fix62。论文的书写与跨控制器对比采用 fix81。">This demo uses a test model (fix62). The paper’s writing and cross-controller experiments use fix81.</p>
+<p class="model-note" id="trial-note"><strong data-zh="试用版模型">Trial model</strong> <span data-zh="此模型不是 Gungnir 最终版，也不是论文书写实验和轨迹跟踪评测使用的模型。">This is neither the final Gungnir model nor the model used for the paper’s writing and trajectory-tracking evaluations.</span></p>
 <div class="lab-grid">
 <figure><div class="cam"><img id="preview" src="./kitchen/front.webp" loading="lazy" alt="G1 camera preview in RoboCasa9">
 <span data-zh="相机预览">Camera preview</span></div>
 <figcaption class="tabs" id="views"><button data-view="front" class="active" aria-pressed="true" data-zh="前置 D435">Front D435</button><button data-view="left" aria-pressed="false" data-zh="左腕">Left wrist</button><button data-view="right" aria-pressed="false" data-zh="右腕">Right wrist</button></figcaption></figure>
 <div class="launch"><h3 data-zh="走到台前，伸手拉开抽屉">Walk up and pull a drawer</h3>
 <p data-zh="用双摇杆或键盘操控。按 M 在行走与末端控制间切换，按 1–4 选择腕或踝，按 V 切换相机。选一个任务，随时接管预设操作。">Use the sticks or keyboard. Press M to switch between walking and reaching, 1–4 to select a wrist or ankle, and V to change cameras. Take over either scripted task at any time.</p>
-<div class="start-lab"><button class="pill ink" data-launch="free"><span data-zh="自由操控">Free control</span><svg><use href="#ar"/></svg></button>
-<button class="pill" data-launch="drawer" data-zh="拉抽屉">Drawer</button><button class="pill" data-launch="shaker" data-zh="搬盐罐">Salt shaker</button></div>
+<div class="start-lab"><button class="pill ink" aria-describedby="trial-note" data-launch="free"><span data-zh="自由操控">Free control</span><svg><use href="#ar"/></svg></button>
+<button class="pill" aria-describedby="trial-note" data-launch="drawer" data-zh="拉抽屉">Drawer</button><button class="pill" aria-describedby="trial-note" data-launch="shaker" data-zh="搬盐罐">Salt shaker</button></div>
 <p class="note" id="loading-note" data-zh="点击后加载物理引擎和策略。运行速度取决于设备。">Physics and policy load on demand. Speed depends on your device.</p>
 <a class="textlink" id="detached" href="./kitchen/index.html" target="_blank" rel="noopener"><span data-zh="在新窗口打开操控台">Open in a new tab</span><svg><use href="#ar"/></svg></a>
 </div></div>
@@ -218,7 +218,7 @@
 </section>
 <section class="chapter paper" id="paper"><div class="wrap">
 <div class="kicker" data-zh="论文 · 预印本草稿">Paper · Preprint draft</div>
-<h2>Gungnir: Whole-Body Control Beyond Arm's Reach from a Single End-Effector Trajectory and Proprioception</h2>
+<h2 lang="en">One Trajectory, Whole-Body Control<br><em>Making Humanoids as Easy for AI Agents to Control as Robot Arms</em></h2>
 <h3 data-zh="摘要">Abstract</h3><p id="abstract"></p>
 <div id="availability" class="note" data-zh="论文全文和引用信息将在公开后补充。">The full paper and citation will be added upon public release.</div>
 </div></section>
