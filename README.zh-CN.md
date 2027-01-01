@@ -1,13 +1,41 @@
-# Gungnir 浏览器试用
+<div align="center">
 
-**One Trajectory, Whole-Body Control**<br>
-*Making Humanoids as Easy for AI Agents to Control as Robot Arms*
+# Gungnir · 昆古尼尔
 
-> **仅供试用。** 本仓库提供的模型不是 Gungnir 最终版，也不是论文书写实验和轨迹跟踪评测使用的模型。
+**[One Trajectory, Whole-Body Control](https://arxiv.org/abs/2612.47406)**<br>
+一条轨迹，全身控制<br>
+Zhongxiang Lei · Jinyan Liu · Xuesong Li
 
-[English](README.md) · [下载 ZIP](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip)
+[论文](https://arxiv.org/abs/2612.47406) · [PDF](https://arxiv.org/pdf/2612.47406) · [**项目主页**](https://gungnir-control.github.io/?lang=zh) · [宣传片 · 2:05](https://gungnir-control.github.io/media/gungnir.mp4) · [English](README.md)
 
-在厨房中选中一只手腕或脚踝，移动它的目标点，观察 G1 如何协调全身。你也可以接管行走、转向、身体高度、手腕旋转和双侧夹爪。MuJoCo 仿真和 ONNX 推理都在浏览器本地运行，不连接实机。
+[![点击播放宣传片。G1 在仿真中沿圆形轨迹移动右腕、书写和操作厨具。](docs/images/gungnir-zh.jpg)](https://gungnir-control.github.io/media/gungnir.mp4)
+
+</div>
+
+**如果让人形机器人写一个字，智能体需要规划多少动作？** 在论文研究的任务中，智能体只需选定一只手腕或脚踝，给出一条随时间变化的 XYZ 轨迹。Gungnir 协调全身 29 个关节，决定何时迈步、转身和弯腰。
+
+## 在浏览器里试试
+
+两个演示都在浏览器本地运行 MuJoCo 和 ONNX 推理。无需安装，推荐使用桌面版 Chrome 或 Edge。
+
+| 在线仿真 | 可以这样玩 |
+| --- | --- |
+| [**你画，G1 跟着写**](https://gungnir-control.github.io/draw.html?lang=zh) | 先画一个圆，画到一半点击机器人画面左上角的「左手」，看另一只手如何接着画。还可以调整腕部负重、施加推力，观察轨迹误差。 |
+| [**厨房挑战**](https://gungnir-control.github.io/?lang=zh#kitchen) | 选择拉开抽屉或移动调味罐，随时接管。按 **V** 切换视角，按 **1** 选择右腕，按 **G** 开合右夹爪。 |
+
+> **试用模型**　网页仅提供仿真体验。浏览器使用的试用模型与论文书写及轨迹跟踪评测所用的模型不同，也不代表最终版本。画板使用仿真基座位置转换目标。
+
+## 一条轨迹如何带动全身
+
+- **控制**　智能体在机器人初始直立坐标系中指定一个末端的轨迹。策略跟踪这个末端，其余三个末端提供相对身体的姿态参考。论文的纯本体感知设置用关节和惯性信号估计基座位移。
+- **数据生成**　[Motion Draupnir](https://gungnir-control.github.io/?lang=zh#method) 从末端路径出发合成全身动作。匹配路径长度后，逆运动学求解前的左右手候选轨迹分别覆盖 83.4% 和 82.4% 的 5 cm 网格。这个指标衡量采样覆盖率。
+- **仿真结果**　G1 在仿真中写出了宽达 4.45 米的问候语。目标超出初始可达范围时，只有 16.7% 的评测帧将腕部误差控制在 10 cm 以内。论文尚未验证真机跟踪精度。
+
+[观看仿真实验](https://gungnir-control.github.io/?lang=zh#films) · [多语言问候](https://gungnir-control.github.io/?lang=zh#hello) · [探索 108 类轨迹](https://gungnir-control.github.io/?lang=zh#atlas)
+
+## 仓库内容
+
+这里提供项目页和[厨房仿真源码](kitchen/)，包含 [ONNX 试用模型](kitchen/model/)。上方画板链接打开独立部署的在线版本。本仓库的 [ZIP 下载包](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip) 可用于本地运行厨房仿真。
 
 ## 本地启动
 
@@ -63,3 +91,14 @@ Windows 上找不到 `python` 时可改用 `py -3`，macOS 或 Linux 可改用 `
 - 若 8000 端口被占用，可换成 8080，并同步修改访问地址。
 - 使用 GitHub Pages 时，发布源选择 `main` 分支根目录，保留 `.nojekyll` 和所有相对路径。中文操控台路径为 `/Gungnir/kitchen/?lang=zh`。托管后访客可以下载模型和场景文件。
 
+## 引用论文
+
+```bibtex
+@article{lei2026onetrajectory,
+  title   = {One Trajectory, Whole-Body Control},
+  author  = {Lei, Zhongxiang and Liu, Jinyan and Li, Xuesong},
+  journal = {arXiv preprint arXiv:2612.47406},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.47406}
+}
+```

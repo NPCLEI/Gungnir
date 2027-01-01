@@ -1,13 +1,40 @@
+<div align="center">
+
 # Gungnir
 
-**One Trajectory, Whole-Body Control**<br>
-*Making Humanoids as Easy for AI Agents to Control as Robot Arms*
+**[One Trajectory, Whole-Body Control](https://arxiv.org/abs/2612.47406)**<br>
+Zhongxiang Lei · Jinyan Liu · Xuesong Li
 
-> **Trial model only.** The model in this repository is neither the final Gungnir model nor the model used for the paper’s writing and trajectory-tracking evaluations.
+[Paper](https://arxiv.org/abs/2612.47406) · [PDF](https://arxiv.org/pdf/2612.47406) · [**Project website**](https://gungnir-control.github.io/) · [Watch film · 2:05](https://gungnir-control.github.io/media/gungnir.mp4) · [中文](README.zh-CN.md)
 
-[中文使用说明](README.zh-CN.md) · [Download ZIP](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip) · [Kitchen files](kitchen/)
+[![Play the film. A simulated G1 traces a circle, writes in the air and handles kitchen objects.](docs/images/gungnir.jpg)](https://gungnir-control.github.io/media/gungnir.mp4)
 
-Select one wrist or ankle, move its target, and watch the G1 coordinate its whole body. In the kitchen you can also walk, turn, change height, rotate a wrist and operate both grippers. MuJoCo and ONNX Runtime Web run locally in your browser. This is a simulation with no hardware connection.
+</div>
+
+**What does an AI agent need to plan to make a humanoid write a word?** For the tasks studied in the paper, the agent selects one wrist or ankle and supplies a timed XYZ path. Gungnir coordinates G1’s 29 joints to step, turn and lean as the target moves.
+
+## Try it in your browser
+
+Both demos run MuJoCo and ONNX inference locally in your browser. No installation required. Desktop Chrome or Edge is recommended.
+
+| Live simulation | Try this |
+| --- | --- |
+| [**Draw with G1**](https://gungnir-control.github.io/draw.html) | Start a circle. Halfway through, select **Left** in the upper-left corner of the robot view and watch the other wrist pick up the stroke. Add a wrist payload or push G1 and watch the tracking error. |
+| [**Kitchen challenge**](https://gungnir-control.github.io/#kitchen) | Start **Open drawer** or **Move shaker**, then take over. Press **V** to switch cameras, **1** to select the right wrist and **G** to toggle its gripper. |
+
+> **Trial model** · These browser simulations use a preliminary model that differs from the checkpoint used for the paper’s writing and tracking evaluations. The drawing demo uses the simulated base position to transform targets.
+
+## How one path guides the whole body
+
+- **Control.** The agent specifies a path in the initial upright frame. The policy tracks the selected endpoint in space and uses the other three as body-relative posture cues. In the paper’s proprioceptive setting, joint and inertial signals provide the estimate of base displacement.
+- **Data generation.** [Motion Draupnir](https://gungnir-control.github.io/#method) starts with endpoint paths and synthesizes whole-body motion. At matched path lengths, sampled left- and right-hand paths covered 83.4% and 82.4% of the 5 cm grid cells before inverse kinematics. These percentages measure sampling coverage.
+- **Simulation results.** G1 wrote greetings up to 4.45 m wide. For targets beyond initial reach, only 16.7% of evaluated frames had wrist error at or below 10 cm. Tracking accuracy on hardware remains untested.
+
+[Simulation films](https://gungnir-control.github.io/#films) · [Multilingual greetings](https://gungnir-control.github.io/#hello) · [Explore 108 trajectory families](https://gungnir-control.github.io/#atlas)
+
+## What’s in this repository
+
+This repository includes the project site, [kitchen simulation](kitchen/) and [trial ONNX models](kitchen/model/). The drawing link above opens a separately hosted demo. [Download the ZIP](https://github.com/NPCLEI/Gungnir/archive/refs/heads/main.zip) to run the kitchen locally.
 
 ## Run locally
 
@@ -62,3 +89,14 @@ This repository contains the browser demo and project site. The five inference m
 - If port 8000 is busy, use another port in both the command and the URL.
 - For static hosting, serve this directory unchanged over HTTPS. Keep `.nojekyll` and the folder structure. Serve `.mjs` as JavaScript and `.wasm` as `application/wasm`. For GitHub Pages, use the root of `main` as the publishing source. The control page lives under `/Gungnir/kitchen/` on a project site. Visitors can download the model and scene files.
 
+## Citation
+
+```bibtex
+@article{lei2026onetrajectory,
+  title   = {One Trajectory, Whole-Body Control},
+  author  = {Lei, Zhongxiang and Liu, Jinyan and Li, Xuesong},
+  journal = {arXiv preprint arXiv:2612.47406},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.47406}
+}
+```
